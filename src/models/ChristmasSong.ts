@@ -11,6 +11,8 @@ const ChristmasSongSchema = new mongoose.Schema(
   }
 );
 
-export const ChristmasSong =
-  mongoose.models.ChristmasSong ||
-  mongoose.model('ChristmasSong', ChristmasSongSchema);
+type ChristmasSongDocument = mongoose.InferSchemaType<typeof ChristmasSongSchema>;
+
+export const ChristmasSong = mongoose.models.ChristmasSong
+  ? mongoose.model<ChristmasSongDocument>('ChristmasSong')
+  : mongoose.model<ChristmasSongDocument>('ChristmasSong', ChristmasSongSchema);

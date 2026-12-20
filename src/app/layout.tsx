@@ -31,7 +31,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex bg-red-800`}
       >
         <Sidebar />
-        <main className={`flex-1`}>{children}</main>
+        <main className='min-w-0 flex-1'>{children}</main>
         <Toaster />
       </body>
     </html>

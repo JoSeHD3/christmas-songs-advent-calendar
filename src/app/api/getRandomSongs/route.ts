@@ -1,11 +1,14 @@
 import dbConnect from '@/utils/dbConnect';
 import { ChristmasSong } from '@/models';
+import { parseCalendarItems } from '@/utils/calendarData';
 
 export async function GET() {
   await dbConnect();
 
   try {
-    const songs = await ChristmasSong.aggregate([{ $sample: { size: 24 } }]);
+    const songs = parseCalendarItems(
+      await ChristmasSong.aggregate<unknown>([{ $sample: { size: 24 } }])
+    );
     return new Response(JSON.stringify(songs), { status: 200 });
   } catch (error) {
     console.error('Error fetching songs:', error);

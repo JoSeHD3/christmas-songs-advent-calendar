@@ -1,6 +1,5 @@
 import Footer from '@/components/Footer';
 import Main from '@/components/Main';
-import { Movie } from '@/utils/interfaces';
 
 const Page = () => {
   return (
@@ -11,7 +10,7 @@ const Page = () => {
         backgroundAttachment: 'fixed',
       }}
     >
-      <Main<Movie>
+      <Main
         apiEndpoint='/api/getRandomMovies'
         storageKey='movies'
         cardStorageKey='openedMovieCards'

@@ -1,19 +1,13 @@
-import { ElementType } from 'react';
+import type { LucideIcon } from 'lucide-react';
 
-export interface Song {
-  id: number;
-  name: string;
-  youtube: string;
-}
-
-export interface Movie {
+export interface CalendarItem {
   id: number;
   name: string;
   youtube: string;
 }
 
 export interface Item {
-  icon: ElementType;
+  icon: LucideIcon;
   href: string;
   text: string;
   isAlwaysVisible?: boolean;

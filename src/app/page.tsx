@@ -1,6 +1,5 @@
 import Footer from '@/components/Footer';
 import Main from '@/components/Main';
-import { Song } from '@/utils/interfaces';
 
 const Home = () => {
   return (
@@ -12,7 +11,7 @@ const Home = () => {
         backgroundAttachment: 'fixed',
       }}
     >
-      <Main<Song>
+      <Main
         apiEndpoint='/api/getRandomSongs'
         storageKey='songs'
         cardStorageKey='openedCards'

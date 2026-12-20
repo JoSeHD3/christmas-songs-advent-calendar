@@ -11,6 +11,8 @@ const ChristmasMovieSchema = new mongoose.Schema(
   }
 );
 
-export const ChristmasMovie =
-  mongoose.models.ChristmasMovie ||
-  mongoose.model('ChristmasMovie', ChristmasMovieSchema);
+type ChristmasMovieDocument = mongoose.InferSchemaType<typeof ChristmasMovieSchema>;
+
+export const ChristmasMovie = mongoose.models.ChristmasMovie
+  ? mongoose.model<ChristmasMovieDocument>('ChristmasMovie')
+  : mongoose.model<ChristmasMovieDocument>('ChristmasMovie', ChristmasMovieSchema);

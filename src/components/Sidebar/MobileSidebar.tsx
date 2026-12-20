@@ -1,5 +1,5 @@
+import { useEffect, useState } from 'react';
 import {
-  ShadcnButton,
   Sheet,
   SheetClose,
   SheetContent,
@@ -7,38 +7,45 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui';
-import { Menu } from 'lucide-react';
+import { Menu, Sparkles } from 'lucide-react';
 import { sidebarItems as items } from './sidebarItems';
 import { SidebarItem } from './SidebarItem';
+import styles from './Sidebar.module.css';
 
 const MobileSidebar = () => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 576px)');
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
+
   return (
-    <div className='fixed top-3 right-3 z-30'>
-      <Sheet>
-        <SheetTrigger className='text-white'>
-          <Menu size={32} />
-        </SheetTrigger>
-        <SheetContent
-          className='w-[101%] bg-red-800 text-white'
-          aria-describedby={undefined}
-        >
-          <SheetTitle></SheetTitle>
-          <SheetHeader>
-            <span>CHOOSE YOUR ADVENT CALENDAR</span>
-          </SheetHeader>
-          {items.map((item, index) => (
-            <SheetClose key={index} asChild>
-              <SidebarItem
-                icon={item.icon}
-                href={item.href}
-                text={item.text}
-                isAlwaysVisible={true}
-              />
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <button type='button' className={styles.mobileTrigger} aria-label='Open calendar menu'>
+          <Menu size={21} aria-hidden='true' />
+        </button>
+      </SheetTrigger>
+      <SheetContent className={styles.mobileSheet} aria-describedby={undefined}>
+        <SheetHeader className={styles.mobileHeader}>
+          <span className={styles.brandMark}><Sparkles size={20} aria-hidden='true' /></span>
+          <SheetTitle className={styles.mobileTitle}>Advent calendar</SheetTitle>
+          <span className={styles.mobileSubtitle}>Choose your calendar</span>
+        </SheetHeader>
+        <nav className={styles.navigation} aria-label='Calendars'>
+          {items.map((item) => (
+            <SheetClose key={item.href} asChild>
+              <SidebarItem {...item} isAlwaysVisible />
             </SheetClose>
           ))}
-        </SheetContent>
-      </Sheet>
-    </div>
+        </nav>
+      </SheetContent>
+    </Sheet>
   );
 };
 
