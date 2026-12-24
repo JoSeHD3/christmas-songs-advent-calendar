@@ -1,8 +1,18 @@
 # Christmas Songs Advent Calendar
 
-The app shows an advent calendar of Christmas songs at `/` and movies at
-`/movies`. It uses MongoDB collections named `songs` and `movies`; each item
+The app has a home page at `/`, an advent calendar of Christmas songs at
+`/songs`, a movies calendar at `/movies`, and a recipes page at `/recipes`.
+It uses MongoDB collections named `songs` and `movies`; each calendar item
 should have a numeric `id`, a `name`, and a YouTube watch URL in `youtube`.
+
+The recipes page selects 12 distinct recipes once per browser and reveals them
+one at a time. The selection and progress remain in local storage, with no
+reroll button; clearing saved recipes in Settings or using another browser starts a new selection.
+Recipe links point to Ania Gotuje; descriptions are written for this app.
+
+The sidebar's Settings panel can clear saved songs, movies, recipes, or all local
+storage for this site. Clearing returns the current tab to the home page; it
+does not delete database records.
 
 ## Local setup
 
@@ -43,6 +53,15 @@ targets modern browsers.
 
 Open [http://localhost:3000](http://localhost:3000). Calendar selections and
 opened cards are stored in browser local storage.
+
+## Import Christmas recipes
+
+After configuring `DB_URI`, run `npm run import:recipes` to import the curated
+collection from `data/christmas-recipes.json` into MongoDB. This explicit command
+also works in production; verify the target database before running it. Imports
+add missing recipe IDs without overwriting existing records. At least 12 valid,
+distinct recipes must be present for a selection; add further records to the
+JSON file and rerun the command to expand the pool.
 
 ## Optional test data
 

@@ -6,10 +6,8 @@
   width: 4.75rem;
   height: 100dvh;
   border-right: 1px solid rgb(255 235 198 / 20%);
-  background:
-    radial-gradient(circle at 15% 0%, rgb(255 204 133 / 16%), transparent 36%),
-    linear-gradient(165deg, #781529, #380b16);
-  box-shadow: 8px 0 28px rgb(34 0 0 / 18%);
+  background: var(--chrome-gradient);
+  background-attachment: fixed;
   transition: width 250ms ease;
 }
 
@@ -23,7 +21,8 @@
   gap: 1rem;
   height: 100%;
   padding: 1rem 0.75rem;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .brand {
@@ -70,16 +69,18 @@
 }
 
 .toggle {
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
   padding: 0.65rem;
+  /* Center the 18px icon within the collapsed sidebar's inner width. */
+  padding-left: calc(1.625rem - 10.5px);
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.expanded .toggle {
-  justify-content: flex-start;
+.toggle svg {
+  flex: none;
 }
 
 .navigation {
@@ -100,9 +101,67 @@
   flex: none;
 }
 
-.linkCollapsed {
-  justify-content: center;
-  padding-inline: 0;
+.desktop .link {
+  /* Center the 20px icon within the collapsed sidebar's inner width. */
+  padding-left: calc(1.625rem - 11.5px);
+}
+
+.settingsButton {
+  width: 100%;
+  margin-top: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.desktop .settingsButton {
+  margin-top: auto;
+}
+
+.settingsSheet {
+  width: min(24rem, 95vw);
+  overflow-y: auto;
+  border-color: rgb(255 235 198 / 25%);
+  color: #fff7e8;
+  background: var(--chrome-gradient);
+  background-attachment: fixed;
+}
+
+.settingsContent,
+.settingsActions,
+.settingsConfirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settingsContent {
+  margin-top: 2rem;
+}
+
+.settingsAction {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border: 1px solid rgb(255 235 198 / 30%);
+  border-radius: 0.75rem;
+  color: #fff7e8;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settingsAction:hover {
+  background: rgb(255 235 198 / 10%);
+}
+
+.settingsAction:focus-visible {
+  outline: 3px solid #ffe4a3;
+  outline-offset: 2px;
+}
+
+.settingsAction:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .toggle:hover,
@@ -142,7 +201,8 @@
   width: min(20rem, 90vw);
   border-left: 1px solid rgb(255 235 198 / 25%);
   color: #fff7e8;
-  background: linear-gradient(155deg, #781529, #380b16);
+  background: var(--chrome-gradient);
+  background-attachment: fixed;
 }
 
 .mobileHeader {

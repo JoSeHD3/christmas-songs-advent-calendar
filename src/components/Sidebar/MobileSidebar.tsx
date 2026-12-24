@@ -8,8 +8,9 @@ import {
   SheetTrigger,
 } from '@/components/ui';
 import { Menu, Sparkles } from 'lucide-react';
-import { sidebarItems as items } from './sidebarItems';
+import { navigationItems as items } from '@/utils/navigationItems';
 import { SidebarItem } from './SidebarItem';
+import { Settings } from './Settings';
 import styles from './Sidebar.module.css';
 
 const MobileSidebar = () => {
@@ -35,15 +36,16 @@ const MobileSidebar = () => {
         <SheetHeader className={styles.mobileHeader}>
           <span className={styles.brandMark}><Sparkles size={20} aria-hidden='true' /></span>
           <SheetTitle className={styles.mobileTitle}>Advent calendar</SheetTitle>
-          <span className={styles.mobileSubtitle}>Choose your calendar</span>
+          <span className={styles.mobileSubtitle}>Explore the app</span>
         </SheetHeader>
-        <nav className={styles.navigation} aria-label='Calendars'>
+        <nav className={styles.navigation} aria-label='Main navigation'>
           {items.map((item) => (
             <SheetClose key={item.href} asChild>
               <SidebarItem {...item} isAlwaysVisible />
             </SheetClose>
           ))}
         </nav>
+        <Settings showText />
       </SheetContent>
     </Sheet>
   );

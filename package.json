@@ -8,6 +8,7 @@
     "build": "next build",
     "prestart": "node scripts/seed.mjs",
     "start": "next start",
+    "import:recipes": "node scripts/import-recipes.mjs",
     "test": "node --test",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"

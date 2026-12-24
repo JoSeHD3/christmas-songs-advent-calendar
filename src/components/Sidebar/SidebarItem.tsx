@@ -22,7 +22,7 @@ const SidebarItem = forwardRef<HTMLAnchorElement, SidebarItemProps>(
         aria-label={text}
         aria-current={isActive ? 'page' : undefined}
         title={showText ? undefined : text}
-        className={cn(styles.link, !showText && styles.linkCollapsed, isActive && styles.active, className)}
+        className={cn(styles.link, isActive && styles.active, className)}
       >
         <Icon size={20} aria-hidden='true' />
         {showText && <span>{text}</span>}

@@ -9,7 +9,7 @@ const Header = () => {
         asChild
         className='m-2 hover:bg-gray-500 rounded xl:text-2xl lg:text-2xl md:text-2xl sm:text-xl'
       >
-        <Link href='/'>
+        <Link href='/songs'>
           <p className='text-white'>Songs calendar</p>
         </Link>
       </ShadcnButton>

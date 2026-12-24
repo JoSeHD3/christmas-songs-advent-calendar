@@ -1,7 +1,8 @@
 import useSidebarStore from '@/utils/sidebarStore';
+import { navigationItems as items } from '@/utils/navigationItems';
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { SidebarItem } from './SidebarItem';
-import { sidebarItems as items } from './sidebarItems';
+import { Settings } from './Settings';
 import styles from './Sidebar.module.css';
 
 const DesktopSidebar = () => {
@@ -25,9 +26,10 @@ const DesktopSidebar = () => {
           {isExpanded ? <ChevronLeft size={18} aria-hidden='true' /> : <ChevronRight size={18} aria-hidden='true' />}
           {isExpanded && <span>Collapse</span>}
         </button>
-        <nav id='desktop-calendar-navigation' className={styles.navigation} aria-label='Calendars'>
+        <nav id='desktop-calendar-navigation' className={styles.navigation} aria-label='Main navigation'>
           {items.map((item) => <SidebarItem key={item.href} {...item} />)}
         </nav>
+        <Settings showText={isExpanded} />
       </div>
     </aside>
   );
